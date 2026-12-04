@@ -12,6 +12,18 @@
 
 ---
 
+## 🧭 What this service does
+
+- **Does**: give node operators one console for mesh telemetry, Merkle sync, KYB verification and peer/tenant provisioning, and give B2B tenants a visual Card Studio that builds, validates, signs and dispatches declarative cards.
+- **Does not**: relay messages, hold user content, or execute remote code. Every card is assembled from approved declarative components only.
+- **Talks to**: `sonaraim-node` (peers, telemetry), `sonaraim-b2b` (tenant provisioning and card dispatch), and its own operator session gate.
+
+**Ecosystem**: [Coordinator `alfonsodg/sonaraim`](https://github.com/alfonsodg/sonaraim) · [`sonaraim-protocol`](https://github.com/alfonsodg/sonaraim-protocol) · [`sonaraim-node`](https://github.com/alfonsodg/sonaraim-node) · [`sonaraim-b2b`](https://github.com/alfonsodg/sonaraim-b2b) · [`sonaraim-admin`](https://github.com/alfonsodg/sonaraim-admin) · [`sonaraim-app`](https://github.com/alfonsodg/sonaraim-app)
+**Live endpoint**: [`https://adminsonar.apulab.info`](https://adminsonar.apulab.info/login) (`/login` → `/operator` and `/studio`).
+**Docs**: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/CONFIGURATION.md](docs/CONFIGURATION.md) · [docs/DIAGRAMS.md](docs/DIAGRAMS.md)
+
+---
+
 ## ⚡ Key Capabilities
 
 - **Super Admin & Node Operator Console (`src/operatorConsole.mjs`, `src/ui/operatorView.mjs`)**:
@@ -38,9 +50,12 @@
 
 ## 📸 Screenshots
 
+Captured from the live deployment with the coordinator's `tests/e2e/capture-admin-screenshots.mjs`: the console shows
+the federated mesh and a real signed card with its dispatch status, and no image publishes any part of a credential.
+
 | Node Operator Telemetry & KYB Console | Visual Card Studio & Schema Builder |
 | :---: | :---: |
-| ![Admin Operator Console](docs/images/admin-operator.png) | ![Admin Card Studio](docs/images/admin-studio.png) |
+| ![Admin Operator Console with the federated mesh](docs/images/admin-operator.png) | ![Admin Card Studio with a signed card and its dispatch status](docs/images/admin-studio.png) |
 
 ---
 
